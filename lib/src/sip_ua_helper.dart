@@ -223,7 +223,9 @@ class SIPUAHelper extends EventManager {
       _ua!.on(EventRegistered(), (EventRegistered event) {
         logger.d('registered => ${event.cause}');
         _registerState = RegistrationState(
-            state: RegistrationStateEnum.REGISTERED, cause: event.cause);
+            state: RegistrationStateEnum.REGISTERED,
+            cause: event.cause,
+            response: event.response);
         _notifyRegistrationStateListeners(_registerState);
       });
 
@@ -745,9 +747,10 @@ enum RegistrationStateEnum {
 }
 
 class RegistrationState {
-  RegistrationState({this.state, this.cause});
+  RegistrationState({this.state, this.cause, this.response});
   RegistrationStateEnum? state;
   ErrorCause? cause;
+  dynamic response;
 }
 
 enum TransportStateEnum {

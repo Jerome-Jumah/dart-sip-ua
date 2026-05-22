@@ -833,10 +833,10 @@ class RTCSession extends EventManager implements Owner {
           };
 
           // .., or when the INVITE transaction times out
-          _request.server_transaction.on(EventStateChanged(),
-              (EventStateChanged state) {
-            if (_request.server_transaction.state ==
-                TransactionState.TERMINATED) {
+          IncomingRequest request = _request;
+          TransactionBase serverTransaction = request.server_transaction!;
+          serverTransaction.on(EventStateChanged(), (EventStateChanged state) {
+            if (serverTransaction.state == TransactionState.TERMINATED) {
               sendRequest(SipMethod.BYE, <String, dynamic>{
                 'extraHeaders': extraHeaders,
                 'body': body

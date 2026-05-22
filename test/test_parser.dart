@@ -361,6 +361,14 @@ List<void Function()> testFunctions = <void Function()>[
         print('contacts => $contacts');
         dynamic c0 = contacts[0]['parsed'];
         expect(c0.uri.host, '8c2d06b92042');
+      }),
+  () => test('Parser: Contact received extension parameter.', () {
+        String data =
+            '<sip:agent@example.invalid;transport=wss>;received="sip:10.10.0.12:54819;transport=wss"';
+        dynamic contacts = Grammar.parse(data, 'Contact');
+        dynamic contact = contacts[0]['parsed'];
+        expect(contact.getParam('received'),
+            '"sip:10.10.0.12:54819;transport=wss"');
       })
 ];
 

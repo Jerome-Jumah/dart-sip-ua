@@ -5,8 +5,9 @@ class EventRegistrationExpiring extends EventType {
 }
 
 class EventRegistered extends EventType {
-  EventRegistered({this.cause});
+  EventRegistered({this.cause, this.response});
   ErrorCause? cause;
+  dynamic response;
 }
 
 class EventRegistrationFailed extends EventType {
