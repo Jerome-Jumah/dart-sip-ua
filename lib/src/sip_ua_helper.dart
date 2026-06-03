@@ -820,6 +820,10 @@ class WebSocketSettings {
   /// Otherwise the used protocol will be used (for example WS for ws://
   /// or WSS for wss://, based on the given web socket URL).
   String? transport_scheme;
+
+  /// Sends WebSocket ping frames at this interval to keep mobile/NAT
+  /// connections alive. Set to null to use dart:io's default behavior.
+  Duration? pingInterval;
 }
 
 class TcpSocketSettings {

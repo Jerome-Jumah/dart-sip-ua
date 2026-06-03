@@ -33,6 +33,7 @@ class SIPUAWebSocketImpl {
             protocols: protocols, headers: webSocketSettings.extraHeaders);
       }
 
+      _socket!.pingInterval = webSocketSettings.pingInterval;
       onOpen?.call();
       _socket!.listen((dynamic data) {
         onMessage?.call(data);
@@ -114,6 +115,7 @@ class SIPUAWebSocketImpl {
         protocol: 'sip',
         serverSide: false,
       );
+      webSocket.pingInterval = webSocketSettings.pingInterval;
 
       return webSocket;
     } catch (e) {
