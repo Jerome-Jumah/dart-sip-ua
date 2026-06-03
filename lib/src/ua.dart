@@ -556,6 +556,7 @@ class UA extends EventManager {
    */
   void registered({required dynamic response}) {
     emit(EventRegistered(
+        response: response,
         cause: ErrorCause(
             cause: 'registered',
             status_code: response.status_code,

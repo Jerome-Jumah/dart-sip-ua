@@ -68,6 +68,9 @@ class SIPUAHelper extends EventManager {
     return false;
   }
 
+  /// Contact URI generated for the User-Agent.
+  String? get contactUri => _ua?.contact?.uri?.toString();
+
   RegistrationState get registerState => _registerState;
 
   void stop() async {
@@ -220,7 +223,9 @@ class SIPUAHelper extends EventManager {
       _ua!.on(EventRegistered(), (EventRegistered event) {
         logger.d('registered => ${event.cause}');
         _registerState = RegistrationState(
-            state: RegistrationStateEnum.REGISTERED, cause: event.cause);
+            state: RegistrationStateEnum.REGISTERED,
+            cause: event.cause,
+            response: event.response);
         _notifyRegistrationStateListeners(_registerState);
       });
 
@@ -742,9 +747,10 @@ enum RegistrationStateEnum {
 }
 
 class RegistrationState {
-  RegistrationState({this.state, this.cause});
+  RegistrationState({this.state, this.cause, this.response});
   RegistrationStateEnum? state;
   ErrorCause? cause;
+  dynamic response;
 }
 
 enum TransportStateEnum {
@@ -814,6 +820,10 @@ class WebSocketSettings {
   /// Otherwise the used protocol will be used (for example WS for ws://
   /// or WSS for wss://, based on the given web socket URL).
   String? transport_scheme;
+
+  /// Sends WebSocket ping frames at this interval to keep mobile/NAT
+  /// connections alive. Set to null to use dart:io's default behavior.
+  Duration? pingInterval;
 }
 
 class TcpSocketSettings {
